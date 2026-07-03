@@ -1,0 +1,62 @@
+{
+  "name": "OpenCode + oh-my-openagent",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+
+  // ── VS Code customizations ──────────────────────────
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "github.copilot",
+        "github.copilot-chat",
+        "oven.bun-vscode",
+        "biomejs.biome",
+        "tamasfe.even-better-toml",
+        "yzhang.markdown-all-in-one",
+        "GitHub.vscode-github-actions",
+        "eamodio.gitlens",
+        "mhutchie.git-graph",
+        "christian-kohler.path-intellisense",
+        "christian-kohler.npm-intellisense",
+        "ms-vscode-remote.remote-containers"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "biomejs.biome",
+        "[typescript]": { "editor.defaultFormatter": "biomejs.biome" },
+        "[javascript]": { "editor.defaultFormatter": "biomejs.biome" },
+        "[json]": { "editor.defaultFormatter": "biomejs.biome" },
+        "[jsonc]": { "editor.defaultFormatter": "biomejs.biome" },
+        "[markdown]": { "editor.defaultFormatter": "yzhang.markdown-all-in-one" },
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "terminal.integrated.profiles.linux": { "bash": { "path": "/bin/bash" } }
+      }
+    }
+  },
+
+  // ── Lifecycle hooks ─────────────────────────────────
+  "onCreateCommand": ".devcontainer/on-create.sh",
+  "postCreateCommand": ".devcontainer/post-create.sh",
+  "postStartCommand": ".devcontainer/post-start.sh",
+
+  // ── Port forwarding ─────────────────────────────────
+  // OpenCode's web UI (HTTP/TUI) can bind to these ports
+  "forwardPorts": [4096, 4173, 5173, 3000],
+  "portsAttributes": {
+    "4096": { "label": "OpenCode", "onAutoForward": "notify" },
+    "4173": { "label": "Preview",  "onAutoForward": "openBrowser" },
+    "5173": { "label": "Vite",     "onAutoForward": "openBrowser" },
+    "3000": { "label": "App",      "onAutoForward": "openBrowser" }
+  },
+
+  // ── Remote user ─────────────────────────────────────
+  "remoteUser": "node",
+
+  // ── Container env hints ─────────────────────────────
+  // Set these in Codespaces secrets or .env:
+  //   ANTHROPIC_API_KEY, OPENAI_API_KEY, GOOGLE_API_KEY
+  "containerEnv": {
+    "SHELL": "/bin/bash"
+  }
+}
