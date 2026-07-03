@@ -19,16 +19,10 @@ RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \
 
 # Install Bun (the JavaScript runtime the oh-my-openagent installer uses)
 RUN curl -fsSL https://bun.sh/install | bash \
- && ln -sf "$HOME/.bun/bin/bun" /usr/local/bin/bun \
- && ln -sf "$HOME/.bun/bin/bunx" /usr/local/bin/bunx
+ && ln -sf /root/.bun/bin/bun /usr/local/bin/bun \
+ && ln -sf /root/.bun/bin/bunx /usr/local/bin/bunx
 
-# Install OpenCode — but skip if already installed by a lifecycle hook
-# The on-create.sh handles the actual agent installation.
-# This just ensures the install directory structure exists.
-RUN mkdir -p "$HOME/.opencode/bin" \
- && chown -R node:node "$HOME/.opencode"
-
-# Create a health-check alias so users can verify the setup
+# Health-check alias so users can verify the setup
 RUN echo 'alias oc-status="echo opencode: $(which opencode 2>/dev/null || echo not-installed); echo bun: $(bun --version 2>/dev/null || echo not-installed); echo omo: $(ls ~/.config/opencode/oh-my-openagent.jsonc 2>/dev/null && echo installed || echo not-installed)"' \
     >> /etc/bash.bashrc
 
